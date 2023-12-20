@@ -1,7 +1,12 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
+<head>
+  <title>Smart Chat Bot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
 <style>
+
 #chat-window {
 	background-image: url('../images/botinside.png');
 	background-size: cover;
@@ -194,14 +199,42 @@ input[type="submit"]:hover {
 	margin-left: 200px;
 	border-radius: 45px;
 }
-</style>
 
-</head>
+body {
+    font-size: 16px; /* Base font size for responsiveness */
+  }
+
+  #bot {
+    max-width: 800px; /* Limit maximum width for larger screens */
+    margin: 0 auto; /* Center the content on larger screens */
+  }
+
+  #chat-window {
+    height: 300px; /* Adjust height as needed */
+      background-size: cover;
+   
+  }
+
+  .qs {
+    margin-left: auto; /* Align right on larger screens */
+    margin-right: auto;
+    width: 80%; /* Adjust width as needed */
+    height: auto; /* Remove fixed height for responsiveness */
+  }
+
+  .paraa {
+    margin-left: auto; /* Align right on larger screens */
+    margin-right: auto;
+    width: 60%; /* Adjust width as needed */
+    height: auto; /* Remove fixed height for responsiveness */
+  }
+  
+</style>
 
 <body>
 	<div id="bot" class="content">
 		<h1 align="center">SMART CHAT BOT</h1>
-		<h4><a href="/">Return to Home Page</a></h4>
+		<h4><a href="mainpage">Return to Home Page</a></h4>
 		<div id="chat-window"></div>
 		<form id="chat-form">
 

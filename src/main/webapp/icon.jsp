@@ -53,6 +53,7 @@
         <div class="dropdown-content" id="dropdown">
             <a class="dropdown-item" href="profile">Profile</a>
             <a class="dropdown-item" href="mybookings">My Bookings</a>
+             <a class="dropdown-item" href="quiz">Take Quiz</a>
             <a class="dropdown-item" href="customerlogout">LogOut</a>
         </div>
     </div>

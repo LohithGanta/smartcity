@@ -4,7 +4,7 @@
 <html lang="en" >
 <head>
   <meta charset="UTF-8">
-  <title>Login form</title>
+  <title>Urban Compass Login form</title>
   <link rel="stylesheet" href="./style.css">
 <style>
   * {
@@ -183,7 +183,7 @@ button {
     <p>Don't have an account? <a href="registration">Register</a></p>
   </div>
   <div class="register">
-    <p><a href="/"><b>Return to Home Page</a></b></p>
+    <p><a href="mainpage"><b>Return to Home Page</a></b></p>
   </div>
 </form>
 

@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Forgot password</title>
+    <title>Forgot password Form</title>
     <style>
         body {
             background: linear-gradient(135deg, #71b7e6, #9b59b6);

@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
     <meta charset="utf-8">
-    <title>Forgot Form </title>
+    <title>Forgot Password Form </title>
     <link rel="stylesheet" href="style.css">
     <style>
         <%-- Your CSS styles here --%>

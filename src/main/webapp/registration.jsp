@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8">
-    <title>Registration</title>
+    <title>Urban Compass Registration form</title>
     <link rel="stylesheet" href="style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
      <style>
@@ -219,6 +219,7 @@ form .user-details .input-box select:valid {
           </div>
           <div class="button">
             <input type="submit" value="Register">
+            <a href="login"><h4 align="center">Already Have an Account ? Log in</h4></a>
           </div>
         </form>
       </div>

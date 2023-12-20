@@ -14,7 +14,9 @@
 <body>
 <div class="container bootstrap snippet">
      <div class="row">
-        <div class="col-sm-10"><h1>Profile</h1></div>
+        <div class="col-sm-10"><h1>Profile</h1>
+        <button onclick="goBack()" class="btn btn-default">Back</button>
+        </div>
         <div class="col-sm-2"><a href="/login" class="pull-right"><img title="profile image" class="img-circle img-responsive" src="http://www.gravatar.com/avatar/28fd20ccec6865e2d5f0e1f4446eb7bf?s=100"></a></div>
     </div>
 
@@ -35,7 +37,7 @@
     </div>
 </div>
             <!-- Activity, Social Media, and other panels can be added here if needed -->
-        </div>
+        </div>	        
         <div class="col-sm-9">
             <ul class="nav nav-tabs">
                 <li class="active"><a data-toggle="tab" href="#home">Home</a></li>
@@ -100,10 +102,11 @@
             </div><!--/tab-content-->
         </div><!--/col-9-->
     </div>
-    
-    
     <script>
-    </script>
+    function goBack() {
+        window.history.back();
+    }
+   </script>
 </div>
 </body>
 </html>

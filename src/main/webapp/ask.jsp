@@ -3,31 +3,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<title>Smart Chat Bot</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet"
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 <style>
-/* Add or modify the styles for the "Send" button */
-#chat-form button[type="submit"] {
-    width: 100px;
-    height: 35px;
-    background-color: #4CAF50;
-    color: #fff;
-    font-size: 16px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s; /* Add a smooth transition effect */
-}
 
-#chat-form button[type="submit"]:hover {
-    background-color: #45a049;
-}
-
-#chat-form button[type="submit"]:active {
-    background-color: #3e8e41;
-}
 #chat-window {
 	background-image: url('../images/botinside.png');
 	background-size: cover;
@@ -36,12 +18,9 @@
 	overflow-y: scroll;
 	padding: 10px;
 	background-color: #f5f5f5;
-	border: 1px solid #ccc;
+	border: 1px solid #ccc;	
 }
 
-.question {
-	cursor: pointer;
-}
 
 /* Style for the message container */
 .message {
@@ -105,6 +84,30 @@
 	text-decoration: none;
 	font-size: 16px;
 	cursor: pointer;
+}
+
+.question {
+	cursor: pointer;
+}
+
+#chat-form button[type="submit"] {
+	width: 100px;
+	height: 35px;
+	background-color: #4CAF50;
+	color: #fff;
+	font-size: 16px;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: background-color 0.3s; /* Add a smooth transition effect */
+}
+
+#chat-form button[type="submit"]:hover {
+	background-color: #45a049;
+}
+
+#chat-form button[type="submit"]:active {
+	background-color: #3e8e41;
 }
 
 .btn:hover {
@@ -199,6 +202,35 @@ input[type="submit"]:hover {
 	margin-left: 200px;
 	border-radius: 45px;
 }
+
+body {
+    font-size: 16px; /* Base font size for responsiveness */
+  }
+
+  #bot {
+    max-width: 800px; /* Limit maximum width for larger screens */
+    margin: 0 auto; /* Center the content on larger screens */
+  }
+
+  #chat-window {
+    height: 300px; /* Adjust height as needed */
+      background-size: cover;
+   
+  }
+
+  .qs {
+    margin-left: auto; /* Align right on larger screens */
+    margin-right: auto;
+    width: 80%; /* Adjust width as needed */
+    height: auto; /* Remove fixed height for responsiveness */
+  }
+
+  .paraa {
+    margin-left: auto; /* Align right on larger screens */
+    margin-right: auto;
+    width: 60%; /* Adjust width as needed */
+    height: auto; /* Remove fixed height for responsiveness */
+  }
 </style>
 </head>
 <body>
@@ -361,8 +393,6 @@ input[type="submit"]:hover {
 
 
 	</div>
-
-	<input type="text" id="user-input" placeholder="Type your message...">
 
 </body>
 <script>

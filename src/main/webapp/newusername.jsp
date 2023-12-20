@@ -4,7 +4,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Set New Password</title>
+    <title>Password Reset Form</title>
      <style>
         body {
             background: linear-gradient(135deg, #71b7e6, #9b59b6);

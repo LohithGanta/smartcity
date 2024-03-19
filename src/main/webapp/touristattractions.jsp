@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
-  * {
+* {
 	padding: 0;
 	margin: 0;
 	box-sizing: border-box;
@@ -326,8 +326,6 @@ p {
   animation: zoom-out 1s ease;
 }
 
-
-
 </style>
 </head>
 <body>
@@ -360,7 +358,8 @@ p {
       <p><c:out value="${ta.tadesc1}"></c:out></p>
       <div class="w3-row">
         <div class="w3-col m8 s12">
-		<p><a href="${ta.talink1}" target="_blank"><button class="w3-button w3-padding-large w3-white w3-border"><b>READ MORE »</b></button></a></p>        </div>
+		<p><a href="${ta.talink1}" target="_blank"><button class="w3-button w3-padding-large w3-white w3-border"><b>EXPLORE »</b></button></a></p>       
+		</div>
         <div class="w3-col m4 w3-hide-small">
           <p><span class="w3-padding-large w3-right"><b>  </b> </p>
         </div>
@@ -374,7 +373,7 @@ p {
       <p><c:out value="${ta.tadesc2}"></c:out></p>
       <div class="w3-row">
         <div class="w3-col m8 s12">
-          <p><a href="${ta.talink2}" target="_blank"><button class="w3-button w3-padding-large w3-white w3-border"><b>READ MORE »</b></button></a></p>
+          <p><a href="${ta.talink2}" target="_blank"><button class="w3-button w3-padding-large w3-white w3-border"><b>EXPLORE »</b></button></a></p>
         </div>
         <div class="w3-col m4 w3-hide-small">
           <p><span class="w3-padding-large w3-right"><b>  </b> </p>
@@ -389,7 +388,7 @@ p {
       <p><c:out value="${ta.tadesc3}"></c:out></p>
       <div class="w3-row">
         <div class="w3-col m8 s12">
-		<p><a href="${ta.talink3}" target="_blank"><button class="w3-button w3-padding-large w3-white w3-border"><b>READ MORE »</b></button></a></p>        </div>
+		<p><a href="${ta.talink3}" target="_blank"><button class="w3-button w3-padding-large w3-white w3-border"><b>EXPLORE »</b></button></a></p>        </div>
         <div class="w3-col m4 w3-hide-small">
           <p><span class="w3-padding-large w3-right"><b>  </b> </p>
         </div>
@@ -407,7 +406,7 @@ p {
       <p><c:out value="${ta.tadesc4}"></c:out></p>
       <div class="w3-row">
         <div class="w3-col m8 s12">
-		<p><a href="${ta.talink4}" target="_blank"><button class="w3-button w3-padding-large w3-white w3-border"><b>READ MORE »</b></button></a></p>        </div>
+		<p><a href="${ta.talink4}" target="_blank"><button class="w3-button w3-padding-large w3-white w3-border"><b>EXPLORE »</b></button></a></p>        </div>
         <div class="w3-col m4 w3-hide-small">
           <p><span class="w3-padding-large w3-right"><b>  </b> </p>
         </div>
@@ -421,7 +420,7 @@ p {
       <p><c:out value="${ta.tadesc5}"></c:out></p>
       <div class="w3-row">
         <div class="w3-col m8 s12">
-	<p><a href="${ta.talink5}" target="_blank"><button class="w3-button w3-padding-large w3-white w3-border"><b>READ MORE »</b></button></a></p>        </div>
+	<p><a href="${ta.talink5}" target="_blank"><button class="w3-button w3-padding-large w3-white w3-border"><b>EXPLORE »</b></button></a></p>        </div>
         <div class="w3-col m4 w3-hide-small">
           <p><span class="w3-padding-large w3-right"><b>  </b> </p>
         </div>
@@ -435,7 +434,7 @@ p {
       <p><c:out value="${ta.tadesc6}"></c:out></p>
       <div class="w3-row">
         <div class="w3-col m8 s12">
-		<p><a href="${ta.talink6}" target="_blank"><button class="w3-button w3-padding-large w3-white w3-border"><b>READ MORE »</b></button></a></p>        </div>
+		<p><a href="${ta.talink6}" target="_blank"><button class="w3-button w3-padding-large w3-white w3-border"><b>EXPLORE	 »</b></button></a></p>        </div>
         <div class="w3-col m4 w3-hide-small">
           <p><span class="w3-padding-large w3-right"><b>  </b> </p>
         </div>

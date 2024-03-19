@@ -91,6 +91,11 @@
   </style>
 </head>
 <body>
+
+		<span class="blink">
+			<h3 align=center style="color: red">${message}</h3> 
+				</span>
+
   <div class="container">
     <!-- Hotel Bookings Table -->
     <h2>Hotel Bookings </h2>
@@ -98,7 +103,6 @@
     <ul class="responsive-table">
       <li class="table-header" style="background-color: #5F8575">
         <div class="col">Name</div>
-        <div class="col">Contact</div>
         <div class="col">Email</div>
         <div class="col">Hotel</div>
         <div class="col">Checkin Date</div>
@@ -110,7 +114,6 @@
       <c:forEach items="${hlist}" var="h">
         <li class="table-row">
           <div class="col" data-label="Name"><c:out value="${h.name}" /></div>
-          <div class="col" data-label="Contact"><c:out value="${h.contact}" /></div>
           <div class="col" data-label="Email"><c:out value="${h.email}" /></div>
           <div class="col" data-label="Hotel"><c:out value="${h.hotel}" /></div>
           <div class="col" data-label="Checkin Date"><c:out value="${h.checkindate}" /></div>

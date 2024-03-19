@@ -845,7 +845,7 @@ compo .text-content .job{
           <li><a href="#home">Home</a></li>
           <li><a href="#services">Services</a></li>
           
-          <li><a href="#compo">About Us</a></li>
+          <li><a href="#aboutus">About Us</a></li>
           <li><a href="#contact">Contact Us</a></li>
           <li><a href="wallposters">Wall Posters</a></li>
          <li><a href="chatbot"><img id="chatbot-icon" src="images/chatbot.png" alt="Chatbot Icon" height="35px"></a></li>
@@ -860,7 +860,7 @@ compo .text-content .job{
           <h1>SMART CITY</h1>
          
         </div>
-        <a href="login">Our Services</a>
+        <a href="citieslist">Discover</a>
       </div>
     </section>
 
@@ -869,7 +869,7 @@ compo .text-content .job{
       <p class="fade-up">Explore our wide range of camping gear services.</p>
         <ul class="fade-up cards">
           <li class="card">
-            <img src="https://img.freepik.com/free-vector/people-walking-sitting-hospital-building-city-clinic-glass-exterior-flat-vector-illustration-medical-help-emergency-architecture-healthcare-concept_74855-10130.jpg?size=626&ext=jpg&ga=GA1.1.354214406.1688563008&semt=ais" alt="img">
+            <img src="images/hospital.avif" alt="img">
             <h3>HOSPITALS</h3>
             <p>Navigate the city's healthcare landscape seamlessly with our curated guide to top-notch hospitals, ensuring quick access to quality medical care in times of need.</p>
           </li>
@@ -881,7 +881,7 @@ compo .text-content .job{
           <li class="card">
             <img src="images/shoppingmalls.jpg" alt="img">
             <h3>SHOPPING MALLS</h3>
-            <p>"Shop with confidence and style as our guide leads you to the best shopping malls, offering a diverse range of retail therapy options catering to every taste and preference.</p>
+            <p>Shop with confidence and style as our guide leads you to the best shopping malls, offering a diverse range of retail therapy options catering to every taste and preference.</p>
           </li>
           <li class="card">
             <img src="images/history.avif" alt="img">
@@ -894,15 +894,15 @@ compo .text-content .job{
             <p>Hit the road hassle-free with our recommended car rental services, providing convenient and reliable transportation options to suit your travel needs.</p>
           </li>
           <li class="card">
-            <img src="images/ticket.jpg" alt="img">
-            <h3>AIRLINE-BOOKING</h3>
-            <p>Take flight with ease using our streamlined airline booking services, ensuring a smooth and efficient journey from reservation to boarding for your ultimate travel convenience.</p>
+            <img src="images/hotelicon.png" alt="img">
+            <h3>HOTEL-BOOKING</h3>
+            <p>Elevate your stay with our simple hotel booking services. Choose from a variety of accommodations and exclusive deals. Book now for a stay beyond the ordinary.</p>
           </li>
         </ul>
       </section>
 
     
-    <section class="compo" id="compo">
+    <section class="compo" id="aboutus">
     <compo>
       <div class="content">
         <div class="text-content">
@@ -970,7 +970,7 @@ compo .text-content .job{
           <div class="image-box">
             <img src="images/contact.png" alt="">
           </div>
-            <form  id="contactForm"  action="contacthome" method= "post" onsubmit="submitForm()">
+            <form id="contactForm" action="contacthome" method="post" onsubmit="submitForm()">
             <div class="topic">Send us a message</div>
             <div class="input-box">
               <input type="text" name="name" required>
@@ -988,7 +988,7 @@ compo .text-content .job{
             <div class="input-box">
               <input type="submit" value="Send Message">
             </div>
-          </form>
+          </form>          
         </div>
       </div>
     </section>
@@ -1034,8 +1034,8 @@ compo .text-content .job{
 
 	    // Scroll to the #contact section after form submission
 	    window.location.href = "#contact";
+	    
 	  }
-  
 </script>
 
     </footer>

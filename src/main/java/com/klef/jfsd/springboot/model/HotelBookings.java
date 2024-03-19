@@ -18,9 +18,6 @@ public class HotelBookings {
   @Column(name = "customer_name",nullable = false,length=50)
   private String name;
   
-  @Column(name="contact",nullable=false,length=50)
-  private String contact;
-  
   @Column(name="email",nullable=false,length=50)
   private String email;
   
@@ -53,14 +50,6 @@ public class HotelBookings {
 
   public void setName(String name) {
     this.name = name;
-  }
-
-  public String getContact() {
-    return contact;
-  }
-
-  public void setContact(String contact) {
-    this.contact = contact;
   }
 
   public String getEmail() {
@@ -113,7 +102,7 @@ public class HotelBookings {
 
   @Override
   public String toString() {
-    return "HotelBookings [id=" + id + ", name=" + name + ", contact=" + contact + ", email=" + email + ", hotel="
+    return "HotelBookings [id=" + id + ", name=" + name + ", email=" + email + ", hotel="
         + hotel + ", checkindate=" + checkindate + ", checkintime=" + checkintime + ", checkoutdate="
         + checkoutdate + ", checkouttime=" + checkouttime + "]";
   }

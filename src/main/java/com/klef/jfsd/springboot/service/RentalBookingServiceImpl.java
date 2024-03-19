@@ -17,7 +17,7 @@ public class RentalBookingServiceImpl implements RentalBookingService
 	@Override
 	public String addbooking(RentalBookings rb) {
 		bookingRepository.save(rb);
-		return "Your Booking was Successfull";
+		return "Booking confirmed! Check your email or My Bookings tab for details.";
 	}
 
 	@Override

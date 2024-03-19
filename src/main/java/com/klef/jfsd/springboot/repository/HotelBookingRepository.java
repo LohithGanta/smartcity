@@ -11,7 +11,7 @@ import com.klef.jfsd.springboot.model.HotelBookings;
 import com.klef.jfsd.springboot.model.RentalBookings;
 
 @Repository
-public interface HotelBookingRepository extends JpaRepository<HotelBookings, String>
+public interface HotelBookingRepository extends JpaRepository<HotelBookings, Integer>
 {
 
 	@Query("select hb from HotelBookings hb where hb.email=:email ")

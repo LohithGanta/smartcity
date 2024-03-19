@@ -1,5 +1,7 @@
 package com.klef.jfsd.springboot.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,8 +17,13 @@ public class ContactServiceImpl implements ContactService
 	@Override
 	public String insert(Contactus c) {
 		contactRepository.save(c);
-		return "We will get back to you Shortly";
+		return "Your Query has been received & We will get back to you Shortly";
 	}
+
+	@Override
+	public List<Contactus> viewallcontactus() {
+		return  contactRepository.findAll();
+}
 	
 	
 

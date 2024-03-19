@@ -1,271 +1,162 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-<!DOCTYPE html>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<html lang="en">
-<head>
-<title>Educational Institutions</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet"
-	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-<style>
-body {
-	margin: 0;
-	font-family: Arial, sans-serif;
-	background-color: #f5f5f5;
-}
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Educational Institutions</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Font */
+@import url('https://fonts.googleapis.com/css?family=Quicksand:400,700');
 
-*, *:before, *:after {
-	box-sizing: border-box;
+/* Design */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
-	font-size: 18px;
-	line-height: 1.5;
-	font-weight: 300;
-	color: #333;
-	font-family: "Nunito Sans", sans-serif;
+  background-color: white;
 }
 
 body {
-	margin: 0;
-	padding: 0;
-	height: 100vh;
-	background-color: white;
-	background-attachment: fixed;
+  color: #272727;
+  font-family: 'Quicksand', serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  padding: 1rem;
 }
 
-.content {
-	display: flex;
-	margin: 0 auto;
-	justify-content: center;
-	align-items: center;
-	flex-wrap: wrap;
-	max-width: 800px;
+.main{
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.heading {
-	width: 100%;
-	margin-left: 1rem;
-	font-weight: 900;
-	font-size: 1.618rem;
-	text-transform: uppercase;
-	letter-spacing: 0.1ch;
-	line-height: 1;
-	padding-bottom: 0.5em;
-	margin-bottom: 1rem;
-	position: relative;
+h1 {
+    font-size: 24px;
+    font-weight: 400;
+    text-align: center;
 }
 
-.heading:after {
-	display: block;
-	content: '';
-	position: absolute;
-	width: 60px;
-	height: 4px;
-	background: linear-gradient(135deg, adjust-hue(white, -20deg), white);
-	bottom: 0;
+img {
+  height: auto;
+  max-width: 100%;
+  vertical-align: middle;
 }
 
-.description {
-	width: 100%;
-	margin-top: 0;
-	margin-left: 1rem;
-	margin-bottom: 3rem;
+.btn {
+  color: #ffffff;
+  padding: 0.8rem;
+  font-size: 14px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  font-weight: 400;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+}
+
+.btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cards_item {
+  display: flex;
+  padding: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .cards_item {
+    width: 50%;
+  }
+}
+
+@media (min-width: 56rem) {
+  .cards_item {
+    width: 33.3333%;
+  }
 }
 
 .card {
-	color: inherit;
-	cursor: pointer;
-	width: calc(33% - 2rem);
-	min-width: calc(33% - 2rem);
-	height: 400px;
-	min-height: 400px;
-	perspective: 1000px;
-	margin: 1rem;
-	position: relative;
-	width: 325px;
+  background-color: white;
+  border-radius: 0.25rem;
+  box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-@media screen and (max-width: 800px) {
-	.card {
-		width: calc(50% - 2rem);
-	}
+.card_image {
+  flex-grow: 1;
 }
 
-@media screen and (max-width: 500px) {
-	.card {
-		width: 100%;
-	}
+.card_image img {
+  height: 100%; /* Take up 100% of the height within the container */
+  width: 100%; /* Maintain aspect ratio */
+  object-fit: cover; /* Ensure the entire space is covered */
 }
 
-.front, .back {
-	display: flex;
-	border-radius: 6px;
-	background-position: center;
-	background-size: cover;
-	text-align: center;
-	justify-content: center;
-	align-items: center;
-	position: absolute;
-	height: 100%;
-	width: 100%;
-	-webkit-backface-visibility: hidden;
-	backface-visibility: hidden;
-	transform-style: preserve-3d;
-	transition: ease-in-out 600ms;
-	 padding: 0;
+.card_content {
+  padding: 1rem;
+  background: black;
 }
 
-.front {
-	background-image: url("displayeducationimage?id=${e.id}");
-	background-size: cover;
-	padding: 0;
-	font-size: 1.618rem;
-	font-weight: 600;
-	color: #fff;
-	overflow: hidden;
-	font-family: Poppins, sans-serif;
+.card_title {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: capitalize;
+  margin: 0px;
 }
 
-.front:before {
-	position: absolute;
-	display: block;
-	content: '';
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	background: linear-gradient(135deg, adjust-hue(white, -20deg), white);
-	opacity: 0.25;
-	z-index: -1;
+.card_text {
+  color: #ffffff;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;    
+  font-weight: 400;
 }
-
-.card:hover .front {
-	transform: rotateY(180deg);
+.made_by{
+  font-weight: 400;
+  font-size: 13px;
+  margin-top: 35px;
+  text-align: center;
 }
-
-.card:nth-child(even):hover .front {
-	transform: rotateY(-180deg);
-}
-
-.back {
-	background: hsl(180, 74%, 54%);
-	transform: rotateY(-180deg);
-	padding: 0 2em;
-}
-
-.back .button {
-	background: linear-gradient(135deg, adjust-hue(white, -20deg), white);
-}
-
-.back .button:before {
-	box-shadow: 0 0 10px 10px rgba(white, 0.25);
-	background-color: rgba(white, 0.25);
-}
-
-.card:hover .back {
-	transform: rotateY(0deg);
-}
-
-.card:nth-child(even) .back {
-	transform: rotateY(180deg);
-}
-
-.card:nth-child(even):hover .back {
-	transform: rotateY(0deg);
-}
-
-.button {
-	height: 40px;
-	transform: translateZ(40px);
-	cursor: pointer;
-	-webkit-backface-visibility: hidden;
-	backface-visibility: hidden;
-	font-weight: bold;
-	color: #fff;
-	padding: 0.5em 1em;
-	border-radius: 100px;
-	font: inherit;
-	border: none;
-	position: relative;
-	transform-style: preserve-3d;
-	transition: 300ms ease;
-	background-color: black;
-}
-
-.button:before {
-	transition: 300ms ease;
-	position: absolute;
-	display: block;
-	content: '';
-	transform: translateZ(-40px);
-	-webkit-backface-visibility: hidden;
-	backface-visibility: hidden;
-	height: calc(100% - 20px);
-	width: calc(100% - 20px);
-	border-radius: 100px;
-	left: 10px;
-	top: 16px;
-	
-}
-
-.button:hover {
-	transform: translateZ(55px);
-}
-
-.button:hover:before {
-	transform: translateZ(-55px);
-}
-
-.button:active {
-	transform: translateZ(20px);
-}
-
-.button:active:before {
-	transform: translateZ(-20px);
-	top: 12px;
-}
-
-.bordered-image {
-	border: 4px solid #333;
-	/* You can adjust the border width and color as needed */
-}
-
- .cards_div{
-  align-items: right;
-  justify-content: flex-start;
-  justify-content:right;
-  width:100%;
-  display: grid;
-  grid-gap: 50px;
-
-  grid-template-columns: 360px 360px 360px;
-  } 
-  
-
-</style>
-</head>
-<body>
-<div class="cards_div">
-	<%@ include file="navbar.jsp"%>
-	<c:forEach items = "${list }" var = "e" >
-	<div class="content">
-		<div class="card">
-			<img src="displayeducationimage?id=${e.id}" alt="" class="front bordered-image" height="500px" width="650px">
-			<div class="back">
-				<div>
-					<h3><c:out value="${e.name}"></c:out></h3>
-					<b>Address :</b> <c:out value="${e.address}"></c:out>
-					<h4>Phone : <c:out value="${e.mobile}"></c:out></h4>
-					<b>Email :</b> <c:out value="${e.email}"></c:out>
-					<button class="button custom-button" href="${e.link}" target="_blank">Explore
-					</button>
-				</div>
-			</div>
-		</div>
-	</div>
-	</c:forEach>
-</body>
+    </style>
+  </head>
+  <body>
+  	<%@ include file="navbar.jsp"%>
+      <div class="main">
+  <h1>Educational Institutions in ${cityname} </h1>
+  <ul class="cards">
+  <c:forEach items = "${list }" var = "e" >
+    <li class="cards_item">
+      <div class="card">
+        <div class="card_image"><img src="displayeducationimage?id=${e.id}"></div>
+        <div class="card_content">
+          <h2 class="card_title">${e.name}</h2>
+          <p class="card_text"><b>Address</b> : ${e.address}<br>
+          Phone : ${e.mobile} <br> Email : ${e.email}     </p>
+         <a style="text-decoration: none;" href="${e.link}" target="_blank" ><button class="btn card_btn">Locate</button></a>
+        </div>
+      </div>
+    </li>
+    </c:forEach>
+  </ul>
+</div>
+  </body>
 </html>

@@ -255,14 +255,12 @@ input[type="submit"]:hover {
 	<div class="item">
 
 		<figure>
-			<img
-				src="https://media.istockphoto.com/id/1291353608/vector/call-center-hotline-worker-smiling-helpline-operator-with-headset.jpg?s=612x612&w=0&k=20&c=-x00c5PIbk0d9cIss8qha5AqMeA6MF5vUciEnWMhsL0="
-				alt="a pair of blue and red ASICS sneakers">
+			<img src="images/contactus.png"	 alt="contact">
 			<!-- full size image at: https://images.unsplash.com/photo-1560072810-1cffb09faf0f -->
 
 
 		</figure>
-		<form method="post" action="contact">
+		<form method="post" action="contact?city=${cityname}">
 			<label for="name">Name:</label> <input type="text" name="name"
 				id="name" required>
 				 <label for="email">Email:</label>

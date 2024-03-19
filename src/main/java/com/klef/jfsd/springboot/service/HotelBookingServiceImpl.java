@@ -18,7 +18,7 @@ public class HotelBookingServiceImpl implements HotelBookingService {
   @Override
   public String addbooking(HotelBookings hb) {
     bookingRepository.save(hb);
-    return "Your Booking is Successfull";
+    return "Booking confirmed! Check your email or My Bookings tab for details.";
   }
 
 @Override

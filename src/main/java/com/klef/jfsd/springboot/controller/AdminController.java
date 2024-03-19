@@ -23,6 +23,7 @@ import com.klef.jfsd.springboot.model.AboutCity;
 import com.klef.jfsd.springboot.model.Admin;
 import com.klef.jfsd.springboot.model.City;
 import com.klef.jfsd.springboot.model.Company;
+import com.klef.jfsd.springboot.model.Contactus;
 import com.klef.jfsd.springboot.model.Customer;
 import com.klef.jfsd.springboot.model.Education;
 import com.klef.jfsd.springboot.model.Hospital;
@@ -146,6 +147,8 @@ public class AdminController {
 		return mv;
 	}
 	
+	
+	
 	@GetMapping("deletehospital")
 	public ModelAndView deletehospital(HttpServletRequest request) {
 		ModelAndView mv = new ModelAndView("deletehospital");
@@ -224,6 +227,12 @@ public class AdminController {
 		return "redirect:/deletecompany";
 	}
 	
+	@GetMapping("deletequerybyid")
+	public String deletequerybyid(@RequestParam("id") int id,HttpServletRequest request) {
+		adminService.deletequerybyid(id);
+		return "redirect:/viewqueries";
+	}
+	
 	@GetMapping("deletemallbyid/{id}")
 	public String deletemallbyid(@PathVariable("id") int id) {
 		adminService.deletemall(id);
@@ -270,6 +279,20 @@ public class AdminController {
 		List<City> citieslist = cityService.viewallcities();
 		mv.addObject("citieslist", citieslist);
 		return mv;
+	}
+	
+	@GetMapping("viewqueries")
+	public ModelAndView viewqueries(HttpServletRequest request) {
+		ModelAndView mv = new ModelAndView();
+		
+		if (request.getSession().getAttribute("user") == null) {
+			// If not logged in, redirect to adminlogin
+			return new ModelAndView("redirect:/adminlogin");
+		}
+		mv.setViewName("viewqueries");
+		List<Contactus> clist = contactService.viewallcontactus();
+		mv.addObject("clist", clist);		
+		return mv;		
 	}
 
 	@GetMapping("updatecity")

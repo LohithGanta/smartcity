@@ -9,6 +9,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1" />
   <link rel="stylesheet" href="styles.css" />
   <style>
+  
+  
+        .header {
+            text-align: center;
+            font-size: 24px;
+            margin: 10px 0 0;
+            color: #333;
+        }
+
+        .back-button {
+            text-align: center;
+            margin: 20px 0 20px;
+        }
+
+        .back-button a {
+            text-decoration: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+  
     :root {
       --card-height: 500px;
       --card-width: calc(var(--card-height) / 1.5);
@@ -40,7 +62,7 @@
   height: var(--card-height);
   position: relative;
   overflow: hidden;
-  margin: 100px auto; /* Added margin-bottom to move the card down */
+  margin: 25px auto; /* Added margin-bottom to move the card down */
 }
 
 .wrapper {
@@ -178,6 +200,16 @@
 </head>
 
 <body>
+
+ <div class="back-button">
+        <a href="mainpage">Return Back</a>
+    </div>
+
+    <div class="header">
+       𝙳𝚒𝚜𝚌𝚘𝚟𝚎𝚛 𝚢𝚘𝚞𝚛 𝚙𝚛𝚎𝚏𝚎𝚛𝚛𝚎𝚍 𝚌𝚒𝚝𝚢 𝚋𝚢 𝚜𝚎𝚕𝚎𝚌𝚝𝚒𝚗𝚐 𝚏𝚛𝚘𝚖 𝚝𝚑𝚎 𝚌𝚑𝚘𝚒𝚌𝚎𝚜 𝚋𝚎𝚕𝚘𝚠.
+<!--        Select a city from the choices below that you would like to explore. -->
+    </div>
+
   <div class="card-container">
    <c:forEach items = "${clist}" var = "c" >
     <a href="home?city=${c.city}" class="card">

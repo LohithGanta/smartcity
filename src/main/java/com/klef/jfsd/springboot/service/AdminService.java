@@ -25,5 +25,6 @@ public String deletecompany(int id);
 public String deletemall(int id);
 public String deleterestaurant(int id);
 public String deletecollege(int id);
+public String deletequerybyid(int id);
 
 }

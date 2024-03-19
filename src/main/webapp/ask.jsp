@@ -11,7 +11,7 @@
 <style>
 
 #chat-window {
-	background-image: url('../images/botinside.png');
+	background-image: url('images/botinsidecopy.png');
 	background-size: cover;
 	/* This will scale the image to cover the entire element */
 	height: 400px;

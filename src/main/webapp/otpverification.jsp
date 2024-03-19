@@ -97,6 +97,25 @@ form button:hover {
         text-align: center;
         color: red;
         margin-top: 10px;
+    } .button-container {
+        text-align: center;
+        margin: 20px; /* Adjust the margin as needed */
+    }
+
+    /* Style for the button */
+    .styled-button {
+        background-color: #4CAF50; /* Green background color */
+        color: white; /* White text color */
+        padding: 10px 20px; /* Add padding for better appearance */
+        font-size: 16px; /* Adjust the font size as needed */
+        border: none; /* Remove border */
+        border-radius: 5px; /* Add border-radius for rounded corners */
+        cursor: pointer; /* Add cursor pointer on hover */
+    }
+
+    /* Hover effect */
+    .styled-button:hover {
+        background-color: #45a049; /* Darker green on hover */
     }
     </style>
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
@@ -116,7 +135,10 @@ form button:hover {
         <input type="text" name="otp3" pattern="[0-9]" maxlength="1" autocomplete="off" />
         <input type="text" name="otp4" pattern="[0-9]" maxlength="1" autocomplete="off" />
     </div>
-    <button type="submit">Verify OTP</button> <!-- Added type="submit" to trigger form submission -->
+   <div class="button-container">
+    <input type="submit" class="styled-button">
+    <span class="button-text"></span>
+</div>
 </form>
     
 
@@ -131,15 +153,30 @@ inputs.forEach((input, index) => {
         const currentInput = event.target;
         const value = currentInput.value;
 
-        if (value.length === 1) {
-            if (index < inputs.length - 1) {
-                inputs[index + 1].focus();
+        if (event.key === "Backspace") {
+            // Prevent focusing on the next input when backspace is pressed
+            if (index > 0) {
+                inputs[index - 1].focus();
+            }
+        } else {
+            if (value.length === 1) {
+                if (index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            }
+
+            if (value.length > 1) {
+                currentInput.value = value.slice(0, 1);
             }
         }
+    });
+});
 
-        if (value.length > 1) {
-            currentInput.value = value.slice(0, 1);
-        }
+document.addEventListener("DOMContentLoaded", function() {
+    const verifyButton = document.querySelector("button");
+    verifyButton.addEventListener("click", function(event) {
+        event.preventDefault(); // Prevent the default behavior of the button
+        verifyOTP(); // Call the function to handle form submission
     });
 });
 </script>

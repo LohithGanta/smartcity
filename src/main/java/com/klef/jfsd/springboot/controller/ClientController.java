@@ -115,7 +115,8 @@ public class ClientController {
 
 	@GetMapping("home")
 	public ModelAndView homee(
-			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName, HttpServletRequest request) {
+				
 		ModelAndView mv = new ModelAndView("home");
 		mv.addObject("cityname", cityName);
 		return mv;
@@ -123,7 +124,9 @@ public class ClientController {
 
 	@GetMapping("about")
 	public ModelAndView aboutt(
-			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName, HttpServletRequest request) {
+		
+				
 		ModelAndView mv = new ModelAndView("about");
 		mv.addObject("cityname", cityName);
 		AboutCity abc = aboutCityService.viewaboutparticularcity(cityName);
@@ -133,7 +136,8 @@ public class ClientController {
 
 	@GetMapping("touristattractions")
 	public ModelAndView touristattractions(
-			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName, HttpServletRequest request) {
+		
 		ModelAndView mv = new ModelAndView("touristattractions");
 		mv.addObject("cityname", cityName);
 
@@ -157,7 +161,10 @@ public class ClientController {
 
 	@GetMapping("healthservices")
 	public ModelAndView healthservicess(
-			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+			HttpServletRequest request ,@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+		
+		
+		
 		ModelAndView mv = new ModelAndView("healthcareservices");
 		List<Hospital> list = hospitalService.viewhospitalsincity(cityName);
 		System.out.println(list);
@@ -168,7 +175,8 @@ public class ClientController {
 
 	@GetMapping("hotels")
 	public ModelAndView hotelss(
-			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+		HttpServletRequest request,@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+	
 		ModelAndView mv = new ModelAndView();
 		List<Hotel> hlist = hotelService.viewallhotelsincity(cityName);
 		mv.setViewName("hotels");
@@ -177,7 +185,9 @@ public class ClientController {
 	}
 
 	@GetMapping("citieslist")
-	public ModelAndView citieslist() {
+	public ModelAndView citieslist(HttpServletRequest request) {
+		
+				
 		ModelAndView mv = new ModelAndView("citieslist");
 		List<City> list = cityService.viewallcities();
 		mv.addObject("clist", list);
@@ -205,7 +215,9 @@ public class ClientController {
 
 	@GetMapping("transport")
 	public ModelAndView transport(
-			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+			HttpServletRequest request ,@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+		
+		
 		ModelAndView mv = new ModelAndView("transportservices");
 		mv.addObject("cityname", cityName);
 		return mv;
@@ -213,7 +225,8 @@ public class ClientController {
 
 	@GetMapping("colleges")
 	public ModelAndView colleges(
-			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+			HttpServletRequest request ,@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+		
 		ModelAndView mv = new ModelAndView("colleges");
 		mv.addObject("cityname", cityName);
 		List<Education> list = educationService.vieweducationincity(cityName);
@@ -223,7 +236,9 @@ public class ClientController {
 	}
 
 	@GetMapping("jobs")
-	public ModelAndView jobs(@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+	public ModelAndView jobs(HttpServletRequest request, @RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+	
+		
 		ModelAndView mv = new ModelAndView("jobs");
 		mv.addObject("cityname", cityName);
 		List<Company> list = companyService.viewallcompaniesincity(cityName);
@@ -241,7 +256,8 @@ public class ClientController {
 
 	@GetMapping("shoppingmalls")
 	public ModelAndView shoppingmalls(
-			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+			HttpServletRequest request ,@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+		
 		ModelAndView mv = new ModelAndView("shoppingmalls");
 		mv.addObject("cityname", cityName);
 		List<Mall> list = mallService.viewmallsincity(cityName);
@@ -251,7 +267,8 @@ public class ClientController {
 
 	@GetMapping("restaurants")
 	public ModelAndView restaurants(
-			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+			HttpServletRequest request ,@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+	
 		ModelAndView mv = new ModelAndView("restaurants");
 		mv.addObject("cityname", cityName);
 		List<Restaurant> list = restaurantService.viewallrestaurantsincity(cityName);
@@ -259,10 +276,12 @@ public class ClientController {
 		mv.addObject("list", list);
 		return mv;
 	}
-
+	
+	
 	@GetMapping("contactus")
 	public ModelAndView contactus(
-			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+			HttpServletRequest request ,@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
+		
 		ModelAndView mv = new ModelAndView("contactus");
 		mv.addObject("cityname", cityName);
 		return mv;
@@ -282,7 +301,8 @@ public class ClientController {
 
 	@GetMapping("ask")
 	public ModelAndView askk(
-			@RequestParam(name = "cityname", required = false, defaultValue = "default") String cityName) {
+			HttpServletRequest request ,@RequestParam(name = "cityname", required = false, defaultValue = "default") String cityName) {
+		
 		ModelAndView mv = new ModelAndView("ask");
 		mv.addObject("cityname", cityName);
 		return mv;
@@ -290,9 +310,18 @@ public class ClientController {
 
 	@GetMapping("bookings")
 	public ModelAndView booking(
-			@RequestParam(name = "city", required = false, defaultValue = "default") String cityName,
+		@RequestParam(name = "city", required = false, defaultValue = "default") String cityName,
 			HttpServletRequest request) {
+		
 		ModelAndView mv = new ModelAndView("bookings");
+		
+		if (request.getSession().getAttribute("customer") == null) {
+			// If not logged in, redirect to adminlogin
+			//return new ModelAndView("redirect:/login");
+			return new ModelAndView("login_message");
+		}
+		
+		//ModelAndView mv = new ModelAndView("bookings");
 		HttpSession session = request.getSession();
 
 		int cid = (int) session.getAttribute("cid");
@@ -302,6 +331,8 @@ public class ClientController {
 
 		List<Hotel> hlist = hotelService.viewallhotelsincity(cityName);
 		mv.addObject("hlist", hlist);
+		System.out.println(hlist);
+		mv.addObject("cityname", cityName);
 		mv.addObject("cdata", c);
 
 		return mv;
@@ -483,6 +514,7 @@ public class ClientController {
 			session.setAttribute("cid", c.getId());// eid is a session variable
 			session.setAttribute("cname", c.getName());// ename is a session variable
 			session.setAttribute("email", c.getEmail());
+			session.setAttribute("customer", c);
 			// session end
 			mv.setViewName("citieslist");
 			List<City> list = cityService.viewallcities();
@@ -495,7 +527,9 @@ public class ClientController {
 	}
 
 	@PostMapping("rentalbooking")
-	public ModelAndView rentalbooking(HttpServletRequest request) {
+	public ModelAndView rentalbooking(@RequestParam("city") String city,HttpServletRequest request) {
+	
+		
 		ModelAndView mv = new ModelAndView();
 		String msg = null;
 
@@ -520,25 +554,32 @@ public class ClientController {
 //			  System.out.println(rb.toString());
 
 			msg = rentalBookingService.addbooking(rb);
+			
+			emailService.sendEmail(rb.getEmail(), "Rental Booking Confirmation",
+				    "Dear User, we are pleased to confirm your reservation for a "+
+				    		rb.getVehicle() + " in " + city +" under the name " + rb.getName() + ". Your booking is scheduled for " +
+				    		rb.getDate() + " at " + rb.getTime() + "."
+				    );
+			
 			System.out.println(msg);
 			mv.setViewName("bookings");
 			mv.addObject("message", msg);
 		} catch (Exception e) {
-			mv.setViewName("bookings");
+			mv.setViewName("mybookings");
 			msg = e.getMessage();
 			mv.addObject("message", msg);
 		}
 		return mv;
+		//return new ModelAndView("redirect:/mybookings");
 	}
 
 	@PostMapping("inserthotelbooking")
-	public ModelAndView inserthotelbooking(HttpServletRequest request) {
+	public ModelAndView inserthotelbooking(@RequestParam("city") String city,HttpServletRequest request) {
 		ModelAndView mv = new ModelAndView();
 		String msg = null;
 
 		try {
 			String name = request.getParameter("hotel_name");
-			String contact = request.getParameter("hotel_contact");
 			String email = request.getParameter("hotel_email");
 			String hotel = request.getParameter("hotel");
 			String checkindate = request.getParameter("hotel_checkindate");
@@ -548,7 +589,6 @@ public class ClientController {
 
 			HotelBookings hb = new HotelBookings();
 			hb.setName(name);
-			hb.setContact(contact);
 			hb.setEmail(email);
 			hb.setHotel(hotel);
 			hb.setCheckindate(checkindate);
@@ -557,20 +597,35 @@ public class ClientController {
 			hb.setCheckouttime(checkouttime);
 
 			msg = bookingService.addbooking(hb);
+			
+			emailService.sendEmail(hb.getEmail(), "Hotel Booking Confirmation",
+				    "Dear User, we are delighted to confirm your reservation for the hotel named " +
+				    hb.getHotel() +" in " + city +  ". Your stay is booked from " + hb.getCheckindate() +
+				    " at " + hb.getCheckintime() + " to " + hb.getCheckoutdate() +
+				    " at " + hb.getCheckouttime() + ". "
+				);
 
+			//emailService.sendEmail(hb.getEmail(),"Hotel Booking Confirmation","The hotel named "+hb.getHotel(),"has been booked for the date "+hb.getCheckindate()+" at time "+hb.getCheckintime());
 			mv.setViewName("bookings");
 			mv.addObject("message", msg);
 
 		} catch (Exception e) {
-			mv.setViewName("bookings");
+			//mv.setViewName("mybookings");
 			msg = e.getMessage();
 			mv.addObject("message", msg);
 		}
 		return mv;
+		//return new ModelAndView("redirect:/mybookings");
 	}
 
 	@GetMapping("allbookings")
 	public ModelAndView viewallhotelbookings(HttpServletRequest request) {
+		
+		if (request.getSession().getAttribute("customer") == null) {
+			// If not logged in, redirect to adminlogin
+			return new ModelAndView("redirect:/login");
+		}
+		
 		ModelAndView mv = new ModelAndView("bookingsofallusers");
 
 		List<HotelBookings> list = bookingService.viewallhotelbookings();
@@ -584,6 +639,13 @@ public class ClientController {
 
 	@GetMapping("mybookings")
 	public ModelAndView mybookings(HttpServletRequest request) {
+	
+		if (request.getSession().getAttribute("customer") == null) {
+			// If not logged in, redirect to adminlogin
+			//return new ModelAndView("redirect:/login");
+			return new ModelAndView("login_message");
+		}
+		
 		ModelAndView mv = new ModelAndView("mybookings");
 
 		HttpSession session = request.getSession();
@@ -601,7 +663,7 @@ public class ClientController {
 	}
 
 	@PostMapping("contact")
-	public ModelAndView contactusbackend(HttpServletRequest request) {
+	public ModelAndView contactusbackend(@RequestParam("city") String city, HttpServletRequest request) {
 		ModelAndView mv = new ModelAndView();
 		String msg = null;
 		try {
@@ -664,7 +726,14 @@ public class ClientController {
 	}
 
 	@GetMapping("quiz")
-	public ModelAndView quiz() {
+	public ModelAndView quiz(HttpServletRequest request) {
+		
+		if (request.getSession().getAttribute("customer") == null) {
+			// If not logged in, redirect to adminlogin
+			//return new ModelAndView("redirect:/login");
+			return new ModelAndView("login_message");
+		}
+		
 		ModelAndView mv = new ModelAndView("quiz");
 		return mv;
 	}
@@ -677,7 +746,14 @@ public class ClientController {
 
 	@GetMapping("profile")
 	public ModelAndView updatecustomer(HttpServletRequest request) {
+	
 		ModelAndView mv = new ModelAndView();
+		
+		if (request.getSession().getAttribute("customer") == null) {
+			// If not logged in, redirect to adminlogin
+			//return new ModelAndView("redirect:/login");
+			return new ModelAndView("login_message");
+		}
 
 		HttpSession session = request.getSession();
 
@@ -747,7 +823,7 @@ public class ClientController {
 	public String adminLogout(HttpServletRequest request) {
 		// Invalidate the session
 		request.getSession().invalidate();
-
+		
 		// Redirect to the login page
 		return "redirect:/login";
 	}

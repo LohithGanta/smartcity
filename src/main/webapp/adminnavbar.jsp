@@ -86,6 +86,7 @@ ul {
             	<a href="viewallcities">View Cities</a>
             	<a href="viewallabout">View About</a>
             	<a href="viewalltouristattractions">View Tourist Attractions</a>
+            	<a href="viewqueries">View Queries</a>
             </div>
             
         </li>

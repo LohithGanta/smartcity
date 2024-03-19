@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import com.klef.jfsd.springboot.model.Admin;
 import com.klef.jfsd.springboot.model.City;
 import com.klef.jfsd.springboot.model.Company;
+import com.klef.jfsd.springboot.model.Contactus;
 import com.klef.jfsd.springboot.model.Customer;
 import com.klef.jfsd.springboot.model.Education;
 import com.klef.jfsd.springboot.model.Hospital;
@@ -18,6 +19,7 @@ import com.klef.jfsd.springboot.model.Restaurant;
 import com.klef.jfsd.springboot.repository.AdminRepository;
 import com.klef.jfsd.springboot.repository.CityRepository;
 import com.klef.jfsd.springboot.repository.CompanyRepository;
+import com.klef.jfsd.springboot.repository.ContactRepository;
 import com.klef.jfsd.springboot.repository.CustomerRepository;
 import com.klef.jfsd.springboot.repository.EducationRepository;
 import com.klef.jfsd.springboot.repository.HospitalRepository;
@@ -33,6 +35,9 @@ public class AdminServiceImpl implements AdminService {
 
 	@Autowired
 	private CustomerRepository customerRepository;
+	
+	@Autowired
+	private ContactRepository contactRepository;
 
 	@Autowired
 	private CityRepository cityRepository;
@@ -142,19 +147,29 @@ public class AdminServiceImpl implements AdminService {
 	@Override
 	public String deletemall(int id) {
 		Mall m = mallRepository.findById(id).get();
+		mallRepository.delete(m);
 		return "Mall Deleted Successfully";
 	}
 
 	@Override
 	public String deleterestaurant(int id) {
 		Restaurant r = restaurantRepository.findById(id).get();
+		restaurantRepository.delete(r);
 		return "Restaurant Deleted Successfully";
 	}
 
 	@Override
 	public String deletecollege(int id) {
 		Education e = educationRepository.findById(id).get();
+		educationRepository.delete(e);
 		return "Institution Deleted Successfully";
+	}
+
+	@Override
+	public String deletequerybyid(int id) {
+		Contactus c = contactRepository.findById(id).get();
+		contactRepository.delete(c);
+		return "Query Deleted";
 	}
 
 }

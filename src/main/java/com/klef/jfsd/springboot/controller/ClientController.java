@@ -10,6 +10,8 @@ import javax.sql.rowset.serial.SerialException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -52,6 +54,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 @Controller
+@Component
 public class ClientController {
 
 	@Autowired
@@ -105,6 +108,16 @@ public class ClientController {
 		mv.setViewName("index");
 		return mv;
 	}
+	
+	@GetMapping("/scheduleemail")
+	@Scheduled(cron = "0 */2 * * * *", zone = "Asia/Kolkata")
+	public void scheduleEmail() {
+		String msg = "This is an Email Scheduler";
+		String recepient = "2100031868cseh@gmail.com";
+		emailService.sendEmail(recepient, "EMAIL SCHEDULING CONFIRMATION", "EMAIL SCHEDULING IS SUCCESSFULL");
+		System.out.println("EMAIL SCHEDULE SUCCESS");
+	}
+	
 
 	@GetMapping("mainpage")
 	public ModelAndView demo1() {
@@ -163,11 +176,9 @@ public class ClientController {
 	public ModelAndView healthservicess(
 			HttpServletRequest request ,@RequestParam(name = "city", required = false, defaultValue = "default") String cityName) {
 		
-		
-		
 		ModelAndView mv = new ModelAndView("healthcareservices");
 		List<Hospital> list = hospitalService.viewhospitalsincity(cityName);
-		System.out.println(list);
+		//System.out.println(list);
 		mv.addObject("hosplist", list);
 		System.out.println(list);
 		return mv;

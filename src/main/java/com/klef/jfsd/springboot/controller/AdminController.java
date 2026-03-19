@@ -240,7 +240,7 @@ public class AdminController {
 	}
 	
 	@GetMapping("deleterestaurantbyid/{id}")
-	public String deleterestaurantbyid(@PathVariable("id") int id) {
+	public String deleterestaurantbyid(@RequestParam("id") int id) {
 		adminService.deleterestaurant(id);
 		return "redirect:/deleterestaurant";
 	}

@@ -290,9 +290,6 @@ footer {
   </div>
 </section>
 
-
-
-
 <section id="gallery">
   <h2>City Gallery</h2>
   <div class="image-gallery">

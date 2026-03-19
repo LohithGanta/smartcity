@@ -95,7 +95,7 @@
 
     <%@ include file="adminnavbar.jsp" %>
 <header>
-        <h1>Delete Company</h1>
+        <h1>Delete College</h1>
     </header>
     <div class="container">
         <table>
